@@ -26,7 +26,7 @@ const PATHS = {
   user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4.5-6 8-6s7 2 8 6',
   key: 'M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4',
   logout: 'M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9',
-  chevrons: 'M7 15l5 5 5-5M7 9l5-5 5 5',
+  chevrons: 'M7 15l5 5 5-5M7 9l5-5 5 5', 'chevron-down': 'M6 9l6 6 6-6',
 } as const;
 export type IconName = keyof typeof PATHS;
 

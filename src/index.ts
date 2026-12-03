@@ -1,5 +1,7 @@
 export * from './primitives.js';
 export * from './form.js';
+export * from './select.js';
+export * from './segmented.js';
 export * from './data.js';
 export * from './layout.js';
 export * from './feedback.js';
