@@ -2,7 +2,7 @@ import { StrictMode, useEffect, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   Accordion, Button, Card, CaseStudy, Checkbox, Chip, Contact, CTA, Field, Footer, Glass, Head, Hero, Hl, Icon, Input, Kicker, Logo, Modal,
-  Navbar, Photo, Services, Sq, Stats, Table, Tag, Testimonial, Toast, ToastRegion, Tree, type IconName, type NavItem,
+  Navbar, Photo, Segmented, Select, Services, Sq, Stats, Table, Tag, Testimonial, Toast, ToastRegion, Tree, type IconName, type NavItem,
   AppShell, ProductLogo, SidebarAccountItem, SidebarAccountMenu, SidebarGroup, SidebarNav, type SidebarItem,
 } from '../src/index.js';
 import './preview.css';
@@ -34,6 +34,51 @@ const SIDE: SidebarItem[] = [
 ];
 
 type Mode = 'dark' | 'light' | 'both';
+
+// Select: filtri compatti in riga e campi da form, con conteggi e suggerimenti.
+const STATI = [
+  { value: '', label: 'Tutti', count: 58 },
+  { value: 'da_contattare', label: 'Da contattare', count: 41 },
+  { value: 'contattato', label: 'Contattato', count: 9 },
+  { value: 'interessato', label: 'Interessato', count: 5 },
+  { value: 'cliente', label: 'Cliente', count: 2 },
+  { value: 'perso', label: 'Perso', count: 1 },
+];
+const SETTORI = ['Artigiani', 'Auto', 'Bellezza', 'Commercio', 'Fitness', 'Formazione', 'Ospitalità', 'Ristorazione', 'Turismo', 'Altro'];
+function SelectDemo() {
+  const [stato, setStato] = useState('da_contattare');
+  const [prio, setPrio] = useState('');
+  const [chi, setChi] = useState('');
+  return (
+    <div style={{ display: 'grid', gap: 32 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+        <Select variant="filter" label="Stato" value={stato} onChange={setStato} options={STATI} />
+        <Select variant="filter" label="Priorità" value={prio} onChange={setPrio}
+          options={[{ value: '', label: 'Tutte' }, { value: 'alta', label: 'Alta' }, { value: 'media', label: 'Media' }, { value: 'bassa', label: 'Bassa' }]} />
+        <Select variant="filter" label="Settore" defaultValue="" options={[{ value: '', label: 'Tutti' }, ...SETTORI]} />
+        <Select variant="filter" label="Proposta" defaultValue=""
+          options={[{ value: '', label: 'Tutte' }, { value: 'sito', label: 'Sito' }, { value: 'crm', label: 'CRM' }, { value: 'sito_crm', label: 'Sito + CRM' }, { value: 'nessuna', label: 'Da decidere' }]} />
+        <Segmented label="Chi" value={chi} onChange={setChi} options={[{ value: '', label: 'Tutto il team' }, { value: '1', label: 'Seguiti da me' }]} />
+      </div>
+      <div className="al-form" style={{ maxWidth: 560 }}>
+        <div className="al-form-row">
+          <Field label="Settore"><Select options={SETTORI} placeholder="—" /></Field>
+          <Field label="Priorità" hint="Alta va chiamata entro la settimana.">
+            <Select defaultValue="media" options={[{ value: 'alta', label: 'Alta' }, { value: 'media', label: 'Media' }, { value: 'bassa', label: 'Bassa' }]} />
+          </Field>
+        </div>
+        <Field label="Servizio" error="Scegli un servizio.">
+          <Select options={[
+            { value: 'sito', label: 'Sito vetrina', hint: 'Da 4 a 6 settimane' },
+            { value: 'sw', label: 'Software su misura', hint: 'Preventivo dopo la call' },
+            { value: 'ai', label: 'AI e automazioni', hint: 'In arrivo', disabled: true },
+          ]} />
+        </Field>
+        <Field label="Disattivato"><Select disabled defaultValue="Bellezza" options={SETTORI} /></Field>
+      </div>
+    </div>
+  );
+}
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -150,6 +195,10 @@ function Gallery({ theme }: { theme: 'dark' | 'light' }) {
           <Field label="Disattivato"><Input disabled defaultValue="Non modificabile" /></Field>
           <Checkbox defaultChecked>Ho letto l’informativa privacy.</Checkbox>
         </form>
+      </Block>
+
+      <Block title="Select">
+        <SelectDemo />
       </Block>
 
       <Block title="Card e statistiche">
