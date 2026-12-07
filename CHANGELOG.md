@@ -1,5 +1,11 @@
 # @alpwisestudio/ui
 
+## 0.6.1
+
+### Patch Changes
+
+- ba3e2db: The "Obbligatorio" marker on Field labels uses the muted text color, so it stays readable on glass over photos.
+
 ## 0.6.0
 
 ### Minor Changes
