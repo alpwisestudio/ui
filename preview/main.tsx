@@ -20,6 +20,21 @@ const NAV: NavItem[] = [
   { label: 'Lavori', href: '#' },
   { label: 'Contatti', href: '#' },
 ];
+// Esempio di NavMenu: voce con menu a tendina e descrizioni.
+const NAV_DROPDOWN: NavItem[] = [
+  { label: 'Servizi', dropdown: [
+    { title: 'Prodotti', items: [
+      { label: 'Alpwise book', href: '#', description: 'Prenotazioni per ristoranti' },
+      { label: 'Alpwise sales', href: '#', description: 'Quote e iscrizioni per scuole' },
+    ] },
+    { title: 'Su misura', items: [
+      { label: 'Siti vetrina', href: '#', description: 'Vetrina, testi e prenotazioni' },
+      { label: 'Gestionali', href: '#', description: 'Al posto di Excel e messaggi sparsi' },
+    ] },
+  ] },
+  { label: 'Lavori', href: '#' },
+  { label: 'Contatti', href: '#' },
+];
 const ICONS: IconName[] = ['arrow-right', 'arrow-up-right', 'plus', 'minus', 'check', 'x', 'menu', 'globe', 'code', 'spark', 'layers', 'mail', 'clock', 'bolt', 'shield', 'chart', 'pin', 'user', 'key', 'logout', 'chevrons'];
 const ROWS = [
   { id: '1', progetto: 'Sito vetrina', stato: 'Online', ore: '42' },
@@ -142,6 +157,10 @@ function Gallery({ theme }: { theme: 'dark' | 'light' }) {
 
       <Block title="Navbar">
         <Navbar items={NAV} cta={{ href: '#', label: 'Parliamone' }} openMenu="Servizi" />
+      </Block>
+
+      <Block title="Navbar con menu a tendina (NavMenu)">
+        <div style={{ minHeight: 360 }}><Navbar items={NAV_DROPDOWN} cta={{ href: '#', label: 'Parliamone' }} /></div>
       </Block>
 
       <Block title="Logo">

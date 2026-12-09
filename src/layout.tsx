@@ -3,8 +3,15 @@
 import { useState, type ReactNode } from 'react';
 import { Button, cx, Icon, Kicker, Logo, Sq } from './primitives.js';
 import { Tree, type TreeItem } from './data.js';
+import { NavMenu, type NavMenuSection } from './navmenu.js';
 
-export type NavItem = { label: string; href?: string; menu?: { title: string; items: TreeItem[] }[] };
+export type NavItem = {
+  label: string; href?: string;
+  /** Pannello largo a colonne di link semplici, sotto tutta la barra. */
+  menu?: { title: string; items: TreeItem[] }[];
+  /** Menu a tendina di link con descrizione, sotto la voce (`NavMenu`). */
+  dropdown?: NavMenuSection[];
+};
 
 export function Navbar({ items, cta, clear, openMenu, homeHref = '/', onMenu, menuOpen, menuId, className }: {
   items: NavItem[]; cta?: { href: string; label: string }; clear?: boolean; openMenu?: string; homeHref?: string; onMenu?: () => void;
@@ -19,6 +26,7 @@ export function Navbar({ items, cta, clear, openMenu, homeHref = '/', onMenu, me
       <nav aria-label="Principale">
         <ul className="al-nav-links">
           {items.map((it) => (
+            it.dropdown ? <NavMenu key={it.label} label={it.label} sections={it.dropdown} /> : (
             <li key={it.label}>
               {it.menu ? (
                 <button className="al-nav-item" aria-expanded={open === it.label} onClick={() => setOpen(open === it.label ? null : it.label)}>
@@ -28,6 +36,7 @@ export function Navbar({ items, cta, clear, openMenu, homeHref = '/', onMenu, me
                 <a className="al-nav-item" href={it.href}>{it.label}</a>
               )}
             </li>
+            )
           ))}
         </ul>
       </nav>
