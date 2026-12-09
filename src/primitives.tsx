@@ -79,7 +79,7 @@ export type ButtonProps = BtnBase & (
 export function Button(props: ButtonProps) {
   const { variant = 'primary', size = 'md', arrow, loading, className, children, ...rest } = props;
   const cls = cx('al-btn', `al-btn-${variant}`, size !== 'md' && `al-btn-${size}`, className);
-  const inner = <>{children}{arrow && <span className="al-arr" aria-hidden="true">→</span>}</>;
+  const inner = <>{children}{arrow && <span className="al-arr" aria-hidden="true"><Icon name="arrow-right" size={18} /></span>}</>;
   if ('href' in rest && rest.href) return <a {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)} className={cls}>{inner}</a>;
   const b = rest as ButtonHTMLAttributes<HTMLButtonElement>;
   return <button type="button" {...b} disabled={b.disabled || loading} aria-busy={loading || undefined} className={cls}>{inner}</button>;
