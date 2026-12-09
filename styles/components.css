@@ -45,8 +45,8 @@ body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 var(--fon
 .al-btn-ghost:hover{color:var(--text)}
 .al-btn-danger{background:var(--danger);color:var(--bg)}
 .al-btn[disabled]{opacity:.4;cursor:not-allowed}
-.al-btn .al-arr{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:-2px;transition:transform var(--motion-base) var(--ease-out)}
-.al-btn .al-arr svg{display:block;width:18px;height:18px}
+.al-btn .al-arr{display:inline-grid;place-items:center;width:16px;height:16px;transition:transform var(--motion-base) var(--ease-out)}
+.al-btn .al-arr svg{display:block;width:16px;height:16px;stroke-width:1.1}
 .al-btn:hover .al-arr{transform:translateX(3px)}
 @media (prefers-reduced-motion:reduce){.al-btn .al-arr{transition:none}.al-btn:hover .al-arr{transform:none}}
 .al-sq{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:var(--radius-xs);background:var(--ink-700);color:var(--white);font:400 12px/1 var(--font-sans);flex:none}
