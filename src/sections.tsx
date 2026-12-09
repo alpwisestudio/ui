@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { Button, Chip, cx, Kicker, Sq, type IconName, type PhotoImage } from './primitives.js';
+import { Button, Chip, cx, Icon, Kicker, Sq, type IconName, type PhotoImage } from './primitives.js';
 import { Tree } from './data.js';
 import { Checkbox, Field, Input } from './form.js';
 import { Toast } from './feedback.js';
@@ -56,7 +56,7 @@ export function Services({ items, ...head }: { label?: string; icon?: IconName; 
           const body = (
             <>
               <span className="al-service-t"><span className="al-service-n">{s.label ?? String(i + 1).padStart(2, '0')}</span><h3>{s.title}</h3></span>
-              <p className="al-service-d">{s.text}{s.href && <span className="al-service-arr" aria-hidden="true">→</span>}</p>
+              <p className="al-service-d">{s.text}{s.href && <span className="al-service-arr" aria-hidden="true"><Icon name="arrow-right" size={20} /></span>}</p>
               {s.points && <Tree items={s.points} className="al-svc-tree" />}
             </>
           );

@@ -4,6 +4,7 @@ export * from './select.js';
 export * from './segmented.js';
 export * from './data.js';
 export * from './layout.js';
+export * from './navmenu.js';
 export * from './feedback.js';
 export * from './sections.js';
 export * from './sidebar.js';
