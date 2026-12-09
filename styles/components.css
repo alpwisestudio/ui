@@ -188,15 +188,25 @@ a.al-card:hover .al-sq{background:var(--primary);color:var(--on-primary)}
 .al-nav-item:hover,.al-nav-item[aria-expanded="true"],.al-nav-item[aria-current="page"]{color:var(--text)}
 .al-nav-item[aria-expanded="true"] .al-sq{background:var(--primary);color:var(--on-primary)}
 .al-navmenu{position:relative}
-.al-navmenu-panel{position:absolute;top:calc(100% + 12px);left:0;z-index:var(--z-nav);min-width:340px;display:grid;gap:4px;padding:8px;background:var(--surface-raised);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow-overlay)}
+.al-navmenu-panel{position:absolute;top:calc(100% + 12px);left:50%;z-index:var(--z-nav);width:max-content;min-width:360px;display:grid;gap:4px;padding:8px;color:var(--text);background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-line);box-shadow:var(--glass-edge),var(--shadow-overlay);transform-origin:50% 0;animation:al-navmenu-in var(--motion-base) var(--ease-out) both;translate:-50% 0}
+[data-theme="light"] .al-navmenu-panel{background:color-mix(in srgb,var(--bg) 62%,transparent);border-color:var(--line);box-shadow:inset 0 1px 0 var(--white),var(--shadow-overlay)}
+@keyframes al-navmenu-in{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(-8px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
 .al-navmenu-section ul{list-style:none;margin:0;padding:0;display:grid}
-.al-navmenu-section+.al-navmenu-section{border-top:1px solid var(--line);padding-top:4px}
+.al-navmenu-section+.al-navmenu-section{border-top:1px solid var(--line-grid);padding-top:4px}
 .al-navmenu-title{margin:0;padding:10px 12px 6px;font:500 12px/16px var(--font-sans);color:var(--text-subtle)}
-.al-navmenu-link{display:grid;gap:2px;padding:10px 12px;color:var(--text);text-decoration:none}
-.al-navmenu-link:hover,.al-navmenu-link:focus-visible{background:var(--surface-sunken)}
+.al-navmenu-link{position:relative;display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;padding:12px;color:var(--text);text-decoration:none;opacity:0;transform:translateY(8px);animation:al-navmenu-item var(--motion-base) var(--ease-out) both;animation-delay:calc(120ms + var(--i,0) * var(--motion-stagger))}
+@keyframes al-navmenu-item{to{opacity:1;transform:none}}
+.al-navmenu-link::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:1px;background:var(--primary);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--ease-out)}
+.al-navmenu-link:hover,.al-navmenu-link:focus-visible{background:var(--glass-soft)}
+[data-theme="light"] .al-navmenu-link:hover,[data-theme="light"] .al-navmenu-link:focus-visible{background:var(--surface-sunken)}
+.al-navmenu-link:hover::after,.al-navmenu-link:focus-visible::after{transform:scaleX(1)}
+.al-navmenu-label{font:400 17px/24px var(--font-sans);letter-spacing:-.01em;transition:transform var(--motion-base) var(--ease-out)}
+.al-navmenu-link:hover .al-navmenu-label,.al-navmenu-link:focus-visible .al-navmenu-label{transform:translateX(4px)}
 .al-navmenu-link[aria-current="page"] .al-navmenu-label{color:var(--link)}
-.al-navmenu-label{font:400 15px/22px var(--font-sans)}
-.al-navmenu-desc{font:400 13px/18px var(--font-sans);color:var(--text-muted)}
+.al-navmenu-desc{grid-column:1;font:400 13px/18px var(--font-sans);color:var(--text-muted)}
+.al-navmenu-arr{grid-row:1 / span 2;grid-column:2;width:28px;height:28px;display:grid;place-items:center;color:var(--text-muted);border:1px solid transparent;opacity:0;transform:translateX(-6px);transition:opacity var(--motion-fast),transform var(--motion-base) var(--ease-out),background var(--motion-fast)}
+.al-navmenu-link:hover .al-navmenu-arr,.al-navmenu-link:focus-visible .al-navmenu-arr{opacity:1;transform:none;background:var(--primary);color:var(--on-primary)}
+@media (prefers-reduced-motion:reduce){.al-navmenu-panel,.al-navmenu-link{animation:none;opacity:1;transform:none}.al-navmenu-link::after,.al-navmenu-label,.al-navmenu-arr{transition:none}}
 .al-nav-menu{display:none}
 .al-mega{position:absolute;left:0;right:0;top:100%;z-index:var(--z-nav);background:var(--surface-raised);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:24px}
 .al-nav-clear{background:transparent;border-bottom-color:rgba(255,255,255,.12);color:var(--white)}
