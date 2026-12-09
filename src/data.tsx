@@ -6,7 +6,7 @@ export function Card({ label, title, footer, href, aside, className, children }:
 }) {
   const body = (
     <>
-      {(label || href) && <div className="al-card-top"><Kicker>{label}</Kicker>{href ? <Sq>→</Sq> : aside}</div>}
+      {(label || href) && <div className="al-card-top"><Kicker>{label}</Kicker>{href ? <Sq><Icon name="arrow-right" size={12} /></Sq> : aside}</div>}
       {title && <h3>{title}</h3>}
       {children && <p>{children}</p>}
       {footer && <div className="al-card-foot">{footer}</div>}

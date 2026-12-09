@@ -67,7 +67,7 @@ export function NavMenu({ label, sections, className }: { label: string; section
                       style={{ '--i': k + (si ? sections[0].items.length : 0) } as CSSProperties}>
                       <span className="al-navmenu-label">{it.label}</span>
                       {it.description && <span className="al-navmenu-desc">{it.description}</span>}
-                      <span className="al-navmenu-arr" aria-hidden="true"><Icon name="arrow-right" /></span>
+                      <span className="al-navmenu-arr" aria-hidden="true"><Icon name="arrow-right" size={16} /></span>
                     </a>
                   </li>
                 ))}
