@@ -1,6 +1,8 @@
 'use client';
 
 import {
+  createContext,
+  useContext,
   useEffect,
   useId,
   useRef,
@@ -36,6 +38,9 @@ export function ProductLogo({ product, size = 22, label, className }: {
   );
 }
 
+/** La sidebar è ridotta alle icone: le voci mostrano il testo come suggerimento. */
+const CollapsedContext = createContext(false);
+
 /** Link usato dalla sidebar: `a` di default, oppure il Link del framework (next/link) via `linkAs`. */
 export type SidebarLinkComponent = ComponentType<AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }>;
 
@@ -44,7 +49,7 @@ export type SidebarLinkComponent = ComponentType<AnchorHTMLAttributes<HTMLAnchor
  * destra. Da 1024px la sidebar è sempre lì; sotto è un cassetto che entra da sinistra, aperto dalla barra in alto
  * (Esc, il velo o un cambio di pagina lo chiudono, e la pagina sotto non scorre).
  */
-export function AppShell({ brand, sidebar, footer, children, closeKey, label = 'Menu', id = 'sidebar', className }: {
+export function AppShell({ brand, sidebar, footer, children, closeKey, label = 'Menu', id = 'sidebar', className, collapsible, collapsed: collapsedProp, defaultCollapsed = false, onCollapsedChange, collapseLabels = ['Riduci la barra laterale', 'Espandi la barra laterale'] }: {
   /** Logo con il suo link: compare nella barra in alto su mobile e in cima alla sidebar. */
   brand: ReactNode;
   /** Gruppi e voci: SidebarGroup, SidebarNav o contenuti propri (il selettore del locale in Alpwise book). */
@@ -58,7 +63,22 @@ export function AppShell({ brand, sidebar, footer, children, closeKey, label = '
   label?: string;
   id?: string;
   className?: string;
+  /**
+   * Da 1024px la sidebar si può ridurre alle sole icone (60px), con un bottone accanto al logo. Il logo si nasconde, i testi
+   * sfumano, i numeri diventano un'etichetta sull'icona e l'account resta il quadrato con le iniziali.
+   */
+  collapsible?: boolean;
+  /** Stato controllato. Senza, lo gestisce la sidebar partendo da `defaultCollapsed`. */
+  collapsed?: boolean;
+  defaultCollapsed?: boolean;
+  /** Chiamata a ogni cambio: qui l'app salva la scelta (un cookie, così al caricamento non lampeggia). */
+  onCollapsedChange?: (collapsed: boolean) => void;
+  /** Nome del bottone da aperta e da ridotta, per i lettori di schermo. */
+  collapseLabels?: [string, string];
 }) {
+  const [inner, setInner] = useState(defaultCollapsed);
+  const collapsed = !!collapsible && (collapsedProp ?? inner);
+  const toggle = () => { const next = !collapsed; setInner(next); onCollapsedChange?.(next); };
   const [open, setOpen] = useState(false);
   const [openedAt, setOpenedAt] = useState(closeKey);
   useScrollLock(open);
@@ -85,11 +105,21 @@ export function AppShell({ brand, sidebar, footer, children, closeKey, label = '
           <Icon name={open ? 'x' : 'menu'} />
         </button>
       </div>
-      <aside id={id} aria-label={label} className={cx('al-side', open && 'is-open')}>
-        <div className="al-side-brand">{brand}</div>
-        <div className="al-side-body">{sidebar}</div>
-        {footer && <div className="al-side-foot">{footer}</div>}
-      </aside>
+      <CollapsedContext.Provider value={collapsed}>
+        <aside id={id} aria-label={label} className={cx('al-side', open && 'is-open', collapsed && 'is-collapsed')}>
+          <div className="al-side-brand">
+            <div className="al-side-brand-logo" inert={collapsed || undefined}>{brand}</div>
+            {collapsible && (
+              <button type="button" className="al-side-toggle" aria-expanded={!collapsed} aria-controls={id}
+                aria-label={collapseLabels[collapsed ? 1 : 0]} title={collapseLabels[collapsed ? 1 : 0]} onClick={toggle}>
+                <Icon name="panel-left" />
+              </button>
+            )}
+          </div>
+          <div className="al-side-body">{sidebar}</div>
+          {footer && <div className="al-side-foot">{footer}</div>}
+        </aside>
+      </CollapsedContext.Provider>
       <div className={cx('al-shell-scrim', open && 'is-open')} onClick={() => setOpen(false)} aria-hidden="true" />
       <div className="al-shell-content">{children}</div>
     </div>
@@ -128,6 +158,7 @@ export function SidebarNav({ items, label, linkAs: A = 'a' as unknown as Sidebar
   label: string;
   linkAs?: SidebarLinkComponent;
 }) {
+  const collapsed = useContext(CollapsedContext);
   return (
     <nav className="al-side-nav" aria-label={label}>
       <ul>
@@ -148,7 +179,7 @@ export function SidebarNav({ items, label, linkAs: A = 'a' as unknown as Sidebar
             <li key={it.href}>
               {it.soon
                 ? <span className="al-side-item is-soon">{body}</span>
-                : <A className="al-side-item" href={it.href} aria-current={it.current ? 'page' : undefined}>{body}</A>}
+                : <A className="al-side-item" href={it.href} title={collapsed ? it.label : undefined} aria-current={it.current ? 'page' : undefined}>{body}</A>}
             </li>
           );
         })}

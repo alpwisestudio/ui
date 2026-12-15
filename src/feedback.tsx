@@ -30,6 +30,22 @@ export function Modal({ open, kicker = 'Conferma', title, onClose, actions, chil
   );
 }
 
+/**
+ * Striscia a tutta larghezza in cima a una pagina, per un problema che riguarda tutta l'app (un collegamento da riconnettere,
+ * un abbonamento scaduto). Una riga sola: il testo si accorcia con i puntini e l'azione resta sempre visibile.
+ * `danger` e `warning` sono un avviso (`role="alert"`), `info` uno stato (`role="status"`).
+ */
+export function Banner({ tone = 'info', action, children, className }: {
+  tone?: 'info' | 'warning' | 'danger'; action?: ReactNode; children: ReactNode; className?: string;
+}) {
+  return (
+    <div className={cx('al-banner', `al-banner-${tone}`, className)} role={tone === 'info' ? 'status' : 'alert'}>
+      <span className="al-banner-text">{children}</span>
+      {action && <span className="al-banner-action">{action}</span>}
+    </div>
+  );
+}
+
 const TONE = { info: ['i', 'Info'], success: ['✓', 'Fatto'], warning: ['!', 'Attenzione'], danger: ['×', 'Errore'] } as const;
 export type ToastTone = keyof typeof TONE;
 
