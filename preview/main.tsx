@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import {
   Accordion, Button, Card, CaseStudy, Checkbox, Chip, Contact, CTA, Field, Footer, Glass, Head, Hero, Hl, Icon, Input, Kicker, Logo, Modal,
   Navbar, Photo, Segmented, Select, Services, Sq, Stats, Table, Tag, Testimonial, Toast, ToastRegion, Tree, type IconName, type NavItem,
-  AppShell, ProductLogo, SidebarAccountItem, SidebarAccountMenu, SidebarGroup, SidebarNav, type SidebarItem,
+  AppShell, Banner, Kbd, ProductLogo, SidebarAccountItem, SidebarAccountMenu, SidebarGroup, SidebarNav, type SidebarItem,
 } from '../src/index.js';
 import './preview.css';
 import lago from './photos/lago-alba.jpg';
@@ -138,6 +138,7 @@ function Gallery({ theme }: { theme: 'dark' | 'light' }) {
         <div className="pv-shell">
           <AppShell
             id={`sidebar-${theme}`}
+            collapsible
             brand={<a href="#" aria-label="Alpwise book, home"><ProductLogo product="Book" /></a>}
             sidebar={<>
               <SidebarGroup label="Servizio"><SidebarNav label="Sezioni" items={SIDE} /></SidebarGroup>
@@ -152,6 +153,15 @@ function Gallery({ theme }: { theme: 'dark' | 'light' }) {
           >
             <div style={{ padding: 32 }}><Kicker>Contenuto</Kicker><p>La pagina sta qui, accanto alla sidebar.</p></div>
           </AppShell>
+        </div>
+      </Block>
+
+      <Block title="Kbd e Banner">
+        <p style={{ display: 'flex', gap: 4, alignItems: 'center' }}>Cerca <Kbd>Ctrl</Kbd><Kbd>K</Kbd></p>
+        <div style={{ display: 'grid', gap: 8, marginTop: 16 }}>
+          <Banner tone="info">Manutenzione programmata domani alle 7.</Banner>
+          <Banner tone="warning" action={<a href="#">Rinnova</a>}>L'abbonamento scade tra tre giorni.</Banner>
+          <Banner tone="danger" action={<a href="#">Riconnetti</a>}>Il collegamento non funziona più: posta e calendario non si aggiornano.</Banner>
         </div>
       </Block>
 
