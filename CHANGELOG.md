@@ -1,5 +1,11 @@
 # @alpwisestudio/ui
 
+## 0.8.1
+
+### Patch Changes
+
+- 04b36cb: Touch screens (`pointer: coarse`): buttons, icon buttons, selects, segmented controls and checkboxes are at least 44px, and field text is 16px so iOS Safari no longer zooms the page on focus. Nothing changes with a mouse.
+
 ## 0.8.0
 
 ### Minor Changes
