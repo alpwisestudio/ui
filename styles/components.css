@@ -535,3 +535,15 @@ a.al-side-item:hover{color:var(--text);background:var(--surface-raised)}
 
 /* Tutte le frecce sono la stessa icona arrow-right, con lo stesso tratto. */
 .al-arr svg,.al-service-arr svg,.al-navmenu-arr svg,.al-sq svg,.lp-arr svg{stroke-width:1.25}
+
+/* Schermi touch: bersagli da almeno 44px e testo dei campi a 16px, sotto i quali Safari su iPhone ingrandisce la pagina al tocco. */
+@media (pointer:coarse){
+  .al-input,.al-select-field .al-select-trigger{font-size:16px}
+  .al-btn,.al-input,.al-select-trigger,.al-select-opt{min-height:44px}
+  .al-icon-btn{min-width:44px;min-height:44px}
+  .al-select-filter .al-select-trigger,.al-seg-group{height:44px}
+  .al-check{padding-block:11px}
+  /* La voce resta dentro la cornice, ma si tocca su tutta l'altezza del gruppo. */
+  .al-seg-opt{position:relative}
+  .al-seg-opt::after{content:"";position:absolute;inset:-4px 0}
+}
