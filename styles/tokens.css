@@ -20,6 +20,10 @@
     --grey-50: #F3F5F8;
     --mist: #B7C2CF;
     --white: #FFFFFF;
+    /* Brina: il fondo del tema Chiaro, un bianco freddo che tende al blu. Mai bianchi caldi o avorio. */
+    --brina: #F2F6FC;
+    --brina-deep: #E1EAF6;
+    --brina-line: #CBD8E8;
     --sky-800: #0A4CB0;
     --sky-700: #0B5ED7;
     --sky-600: #2C7DF6;
@@ -54,29 +58,29 @@
     --shadow-overlay: 0 0 0 1px rgba(255,255,255,0.06), 0 24px 48px rgba(6,8,11,0.6);
   }
 
-  /* Chiaro */
+  /* Chiaro: fondo Brina, testo Notte; il bianco pieno solo per i pannelli sopra la pagina. */
   [data-theme="light"] {
     color-scheme: light;
-    --bg: var(--white);
-    --surface: var(--white);
+    --bg: var(--brina);
+    --surface: var(--brina);
     --surface-raised: var(--white);
-    --surface-sunken: var(--grey-50);
-    --line: var(--grey-100);
-    --line-grid: var(--grey-200);
+    --surface-sunken: var(--brina-deep);
+    --line: var(--brina-line);
+    --line-grid: var(--brina-line);
     --line-strong: var(--grey-500);
-    --text: var(--black);
-    --text-muted: #4A525E;
-    --text-subtle: var(--grey-400);
+    --text: var(--night);
+    --text-muted: #465266;
+    --text-subtle: #5C6880;
     --primary: var(--sky-700);
     --primary-hover: var(--sky-800);
     --on-primary: var(--white);
-    --primary-soft: var(--sky-100);
+    --primary-soft: #D9E8FD;
     --on-primary-soft: var(--sky-700);
     --link: var(--sky-700);
     --inverse: var(--black);
     --on-inverse: var(--white);
     --focus: var(--sky-700);
-    --success: #0A7A4D;
+    --success: #09734A;
     --warning: #8A5300;
     --danger: #C21F35;
     --scrim: rgba(10,12,16,0.45);
@@ -129,11 +133,19 @@
     --bp-lg: 1024px;
     --bp-xl: 1280px;
     --container-max: 1360px;
+    /* Altezza della navbar piena: serve a chi le fa scorrere sotto una foto e allo scroll verso le ancore. */
+    --nav-h: 62px;
     --z-nav: 40;
     --z-modal: 50;
     --z-toast: 60;
+    /* Testi e titoli hanno due ruoli. Di default sono entrambi Host Grotesk (i prodotti); il sito dello studio imposta
+       Switzer e Clash Display nel suo CSS. I file di quei due font non stanno qui: la licenza Fontshare non permette di ridistribuirli.
+       --tracking-display, se impostato, sostituisce la spaziatura dei titoli grandi (con Clash Display: -.03em). */
     --font-sans: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
-    /* Un solo font: Host Grotesk. Numeri, orari e date con cifre tabellari (font-variant-numeric: tabular-nums).
+    --font-display: var(--font-sans);
+    /* Il nome accanto al lettering nei loghi: sempre Host Grotesk, qualunque sia il font dei testi. */
+    --font-logo: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+    /* Numeri, orari e date con cifre tabellari (font-variant-numeric: tabular-nums).
        --font-mono resta come alias di --font-sans per chi lo usa ancora: DM Mono non c'è più. */
     --font-mono: var(--font-sans);
   }

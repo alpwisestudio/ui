@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import {
   Accordion, Button, Card, CaseStudy, Checkbox, Chip, Contact, CTA, Field, Footer, Glass, Head, Hero, Hl, Icon, Input, Kicker, Logo, Modal,
   Navbar, Photo, Segmented, Select, Services, Sq, Stats, Table, Tag, Testimonial, Toast, ToastRegion, Tree, type IconName, type NavItem,
-  AppShell, Banner, Kbd, ProductLogo, SidebarAccountItem, SidebarAccountMenu, SidebarGroup, SidebarNav, type SidebarItem,
+  AppShell, Banner, Kbd, ProductLogo, SidebarAccountItem, SidebarAccountMenu, SidebarGroup, SidebarNav, StickyNavbar, type SidebarItem,
 } from '../src/index.js';
 import './preview.css';
 import lago from './photos/lago-alba.jpg';
@@ -175,7 +175,7 @@ function Gallery({ theme }: { theme: 'dark' | 'light' }) {
 
       <Block title="Logo">
         <div style={{ display: 'flex', gap: 32, alignItems: 'center', flexWrap: 'wrap' }}>
-          <Logo size={40} /><Logo size={40} lockup="nav" /><Logo size={40} lockup="mark" />
+          <Logo size={40} /><Logo size={40} lockup="nav" /><Logo size={40} lockup="icon" />
         </div>
       </Block>
 
@@ -202,7 +202,7 @@ function Gallery({ theme }: { theme: 'dark' | 'light' }) {
           <Tag tone="success" dot>Online</Tag><Tag tone="warning" dot>In attesa</Tag><Tag tone="danger" dot>Errore</Tag>
           <Sq /><Sq on /><Sq>→</Sq><Kicker>Servizi</Kicker><span className="al-data">19:30 · 22.11.2026</span>
         </div>
-        <h2 style={{ font: '400 36px/40px var(--font-sans)', letterSpacing: '-0.025em', margin: 0 }}>
+        <h2 style={{ font: '400 36px/40px var(--font-display)', letterSpacing: '-0.025em', margin: 0 }}>
           Le PMI hanno bisogno di <Chip icon="code" />software e di <Hl>tempi chiari</Hl>
         </h2>
       </Block>
@@ -292,6 +292,8 @@ function Gallery({ theme }: { theme: 'dark' | 'light' }) {
         <div className="flex flex-wrap gap-2 items-center">
           <span className="bg-primary text-primary-fg rounded-xs px-3 py-1 text-label">bg-primary</span>
           <span className="bg-surface-raised border border-line-strong text-ink-muted px-3 py-1 text-body-sm">bg-surface-raised</span>
+          <span className="font-display text-h2">font-display</span>
+          <span className="bg-brina border border-brina-line w-24 h-8 inline-block" />
           <span className="text-kicker text-ink-subtle">text-kicker</span>
           <span className="text-link text-mono-data tabular-nums">text-link 19:30</span>
           <span className="bg-night border border-glass-line w-24 h-8 inline-block" />
@@ -325,4 +327,29 @@ function App() {
   );
 }
 
-createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
+/** `?sito`: una pagina con la navbar che si stacca, come su alpwise.studio. `&tema=light` per il Chiaro. */
+function Site({ theme }: { theme: 'dark' | 'light' }) {
+  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+  return (
+    <>
+      <StickyNavbar clear items={NAV_DROPDOWN} cta={{ href: '#contatti', label: 'Parliamone' }} email="info@example.com" />
+      <main>
+        <div style={{ marginTop: 'calc(-1 * var(--nav-h))' }}>
+          <Hero image={{ src: lago, alt: '' }} title="Ti serve la tecnologia giusta." lead="Siti, software su misura e automazioni per PMI."
+            primary={{ href: '#contatti', label: 'Prenota 30 minuti' }} secondary={{ href: '#servizi', label: 'Come lavoriamo' }} />
+        </div>
+        <section className="al-section" id="servizi"><div className="al-container">
+          <Services label="Servizi" title="Cosa facciamo" items={[
+            { title: 'Siti che portano clienti', text: 'Vetrina, prenotazioni e contatti che arrivano da soli.', href: '#' },
+            { title: 'Gestionali su misura', text: 'Al posto di Excel e messaggi sparsi.', href: '#' },
+          ]} />
+        </div></section>
+        <section className="al-section" id="contatti"><div className="al-container"><Contact title="Parliamo del tuo progetto" email="info@example.com" /></div></section>
+      </main>
+      <Footer tagline="Consulenza digitale per le PMI." columns={[{ title: 'Studio', links: [{ label: 'Contatti', href: '#contatti' }] }]} legal="Anteprima @alpwisestudio/ui" />
+    </>
+  );
+}
+
+const params = new URLSearchParams(location.search);
+createRoot(document.getElementById('root')!).render(<StrictMode>{params.has('sito') ? <Site theme={params.get('tema') === 'light' ? 'light' : 'dark'} /> : <App />}</StrictMode>);

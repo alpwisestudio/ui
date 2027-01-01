@@ -22,7 +22,7 @@ export function Navbar({ items, cta, clear, openMenu, homeHref = '/', onMenu, me
   const active = items.find((i) => i.label === open && i.menu);
   return (
     <header className={cx('al-nav', clear && 'al-nav-clear', className)}>
-      <a href={homeHref} aria-label="Alpwise Studio, home" style={{ display: 'inline-flex', color: 'inherit' }}><Logo size={32} lockup="nav" /></a>
+      <a href={homeHref} aria-label="Alpwise Studio, home" className="al-nav-home"><Logo size={32} lockup="nav" /><Logo size={30} lockup="icon" /></a>
       <nav aria-label="Principale">
         <ul className="al-nav-links">
           {items.map((it) => (
@@ -51,7 +51,7 @@ export function Navbar({ items, cta, clear, openMenu, homeHref = '/', onMenu, me
 }
 
 /**
- * Footer sempre scuro: etichetta, frase grande e bottone; colonne di link; riga legale; wordmark quasi trasparente in fondo.
+ * Footer sempre scuro: etichetta, frase grande e bottone; colonne di link; riga legale; wordmark bianco in fondo.
  * `note` accetta anche link (Privacy, Cookie, Torna su).
  */
 export function Footer({ kicker = 'Alpwise Studio', tagline, cta, columns, legal, note }: {
