@@ -29,6 +29,9 @@
   --color-sky-800: var(--sky-800);
   --color-mist: var(--mist);
   --color-night: var(--night);
+  --color-brina: var(--brina);
+  --color-brina-deep: var(--brina-deep);
+  --color-brina-line: var(--brina-line);
   --color-glass: var(--glass);
   --color-glass-soft: var(--glass-soft);
   --color-glass-field: var(--glass-field);
@@ -40,23 +43,24 @@
   --color-danger: var(--danger);
 
   --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
   --font-mono: var(--font-mono);
 
   --text-display-xl: 104px;
   --text-display-xl--line-height: 100px;
-  --text-display-xl--letter-spacing: -0.045em;
+  --text-display-xl--letter-spacing: var(--tracking-display, -0.045em);
   --text-display-xl--font-weight: 400;
   --text-display-lg: 72px;
   --text-display-lg--line-height: 72px;
-  --text-display-lg--letter-spacing: -0.04em;
+  --text-display-lg--letter-spacing: var(--tracking-display, -0.04em);
   --text-display-lg--font-weight: 400;
   --text-h1: 52px;
   --text-h1--line-height: 56px;
-  --text-h1--letter-spacing: -0.035em;
+  --text-h1--letter-spacing: var(--tracking-display, -0.035em);
   --text-h1--font-weight: 400;
   --text-h2: 36px;
   --text-h2--line-height: 40px;
-  --text-h2--letter-spacing: -0.025em;
+  --text-h2--letter-spacing: var(--tracking-display, -0.025em);
   --text-h2--font-weight: 400;
   --text-h3: 24px;
   --text-h3--line-height: 30px;

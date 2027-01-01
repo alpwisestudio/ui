@@ -4,11 +4,11 @@ import { WORDMARK_GLYPHS, WORDMARK_VIEWBOX } from './wordmark-paths.js';
 export const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ');
 
 /* ---------- Kicker (etichetta) & square marker ---------- */
-/** Etichetta sopra un titolo o un gruppo: Host Grotesk 500, frase normale ("Come lavoriamo"), senza barra finale. */
+/** Etichetta sopra un titolo o un gruppo: peso 500, frase normale ("Come lavoriamo"), senza barra finale. */
 export function Kicker({ children, className, style }: { children?: ReactNode; className?: string; style?: CSSProperties }) {
   return <span className={cx('al-kicker', className)} style={style}>{children}</span>;
 }
-/** @deprecated Usa `Kicker`: DM Mono non c'è più e l'etichetta è in Host Grotesk. Resta per compatibilità, stesso stile. */
+/** @deprecated Usa `Kicker`: DM Mono non c'è più. Resta per compatibilità, stesso stile. */
 export const Mono = Kicker;
 export function Sq({ children = '+', on }: { children?: ReactNode; on?: boolean }) {
   return <span className={cx('al-sq', on && 'al-sq-on')} aria-hidden="true">{children}</span>;
@@ -45,7 +45,9 @@ export function Kbd({ children, className }: { children: ReactNode; className?: 
 }
 
 /* ---------- Wordmark ---------- */
-// La "A" (prima lettera del wordmark) da sola: marchio per i formati piccoli, come la favicon.
+// Icona Snodo: il marchio per i formati piccoli (navbar compatta, favicon). Mezzo nodo, ripetuto ruotato di 180°.
+const SNODO = 'M1 43H22Q38 43 48 53L64 69L56 77L42 63V92H31V67Q31 54 18 54H1Z';
+// La "A" (prima lettera del wordmark) da sola: sostituita dall'icona Snodo, resta per compatibilità.
 const MARK_VIEWBOX = [223, 642, 184, 175] as const;
 // "Alpwise" senza "STUDIO" (7 lettere), alto quanto il wordmark: così la A ha la stessa scala nei due stati della navbar.
 const WORD_VIEWBOX = [222, 631, 880, 236] as const;
@@ -53,10 +55,17 @@ const WORD_GLYPHS = 7;
 
 /**
  * Wordmark completo "Alpwise STUDIO" (STUDIO con la regola di ProductLogo: Host Grotesk 500, 30/84, .12em, sulla linea di base),
- * `lockup="mark"` per la sola A, `lockup="nav"` per "Alpwise" senza "STUDIO".
- * In "nav" le lettere dopo la A hanno la classe al-logo-rest: la navbar compatta le nasconde e restringe il logo alla A.
+ * `lockup="nav"` per "Alpwise" senza "STUDIO", `lockup="icon"` per l'icona Snodo (navbar compatta, favicon, formati piccoli).
+ * `lockup="mark"`, la sola A, è deprecato: usa `icon`.
  */
-export function Logo({ size = 24, color, className, lockup = 'full' }: { size?: number; color?: string; className?: string; lockup?: 'full' | 'mark' | 'nav' }) {
+export function Logo({ size = 24, color, className, lockup = 'full' }: { size?: number; color?: string; className?: string; lockup?: 'full' | 'mark' | 'nav' | 'icon' }) {
+  if (lockup === 'icon') {
+    return (
+      <svg viewBox="0 0 100 100" height={size} width={size} role="img" aria-label="Alpwise Studio" className={cx('al-logo', 'al-logo-icon', className)} style={color ? { color } : undefined}>
+        <g fill="currentColor" transform="translate(96.93922 3.06122) scale(-.93878 .93878)"><path d={SNODO} /><path transform="rotate(180 50 50)" d={SNODO} /></g>
+      </svg>
+    );
+  }
   const [x0, y0, w, h] = lockup === 'mark' ? MARK_VIEWBOX : lockup === 'nav' ? WORD_VIEWBOX : WORDMARK_VIEWBOX;
   const glyphs = lockup === 'mark' ? WORDMARK_GLYPHS.slice(0, 1) : lockup === 'nav' ? WORDMARK_GLYPHS.slice(0, WORD_GLYPHS) : WORDMARK_GLYPHS;
   return (
