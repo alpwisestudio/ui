@@ -14,6 +14,7 @@ Componenti e stili vengono da `alpwise-portfolio` (`src/components/alpwise`, `sr
 | `@alpwisestudio/ui/fonts.css` | `@font-face` di Host Grotesk (300–600), il font di default e quello dei loghi, file inclusi |
 | `@alpwisestudio/ui/components.css` | Classi `al-*` dei componenti |
 | `@alpwisestudio/ui/motion.css` | Keyframe e classi di animazione (`.is-armed`, `.is-play`, `data-m="…"`) |
+| `@alpwisestudio/ui/brand/*` | Icona Snodo e wordmark in SVG, bianchi e neri |
 | `@alpwisestudio/ui/tailwind-preset` | Preset Tailwind v3 |
 | `@alpwisestudio/ui/theme.css` | Tema Tailwind v4 |
 
@@ -105,6 +106,13 @@ Mettila come figlia diretta del contenitore di tutta la pagina, altrimenti smett
 ## Logo
 
 `<Logo />` è "Alpwise STUDIO", `lockup="nav"` solo "Alpwise", `lockup="icon"` l'icona Snodo per i formati piccoli. `lockup="mark"` (la A da sola) è deprecato.
+
+Dove React non arriva (favicon, icone dell'app, email) ci sono i file in `brand/`: nero su chiaro, bianco su scuro, mai azzurro.
+
+| | Nero | Bianco |
+|---|---|---|
+| Icona Snodo | `icona-nero.svg` | `icona-bianco.svg` |
+| Alpwise STUDIO | `wordmark-nero.svg` | `wordmark-bianco.svg` |
 
 ## Bagliore
 
